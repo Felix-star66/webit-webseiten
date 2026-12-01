@@ -4,6 +4,7 @@
 
 const WEBIT_EMAIL = 'webit.webseiten@gmail.com';
 const WEBIT_WHATSAPP = '436603723284';
+const WEBIT_WEB3FORMS_KEY = '2087408a-d773-4ae7-94d2-ff34706dfcd4';
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderAndDrawer();
@@ -750,47 +751,36 @@ function initOfferAndContact() {
       return;
     }
 
-    // Auf Netlify: direkt an Netlify Forms senden; auf Vercel / eigener Domain: direkt über FormSubmit an webit.webseiten@gmail.com
+    // Anfragen direkt über Web3Forms an webit.webseiten@gmail.com senden
     if (submitBtn) submitBtn.disabled = true;
     if (submitBtnText) submitBtnText.textContent = 'Wird gesendet ...';
 
     try {
-      const isNetlify = window.location.hostname.endsWith('netlify.app');
-      let response;
+      const payload = {
+        access_key: WEBIT_WEB3FORMS_KEY,
+        subject: `Neue WebIT-Anfrage: ${getSelectedOffer()}`,
+        from_name: 'WebIT Webseite',
+        Angebot: getSelectedOffer(),
+        Beispiel_Stil: designInput?.value || 'Kein bestimmtes Vorbild',
+        Name: nameInput.value.trim(),
+        Unternehmen: companyInput.value.trim() || '-',
+        Kontakt: contactInput.value.trim(),
+        Aktuelle_Webseite: websiteInput.value.trim() || '-',
+        Nachricht: messageInput.value.trim()
+      };
 
-      if (isNetlify) {
-        const formData = new FormData(form);
-        response = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(formData).toString()
-        });
-      } else {
-        const payload = {
-          _subject: `Neue WebIT-Anfrage: ${getSelectedOffer()}`,
-          _template: 'table',
-          _captcha: 'false',
-          Angebot: getSelectedOffer(),
-          Beispiel_Stil: designInput?.value || 'Kein bestimmtes Vorbild',
-          Name: nameInput.value.trim(),
-          Unternehmen: companyInput.value.trim() || '-',
-          Kontakt: contactInput.value.trim(),
-          Aktuelle_Webseite: websiteInput.value.trim() || '-',
-          Nachricht: messageInput.value.trim()
-        };
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
 
-        response = await fetch(`https://formsubmit.co/ajax/${WEBIT_EMAIL}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-      }
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `HTTP ${response.status}`);
       }
 
       form.reset();
