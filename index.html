@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WebIT – Moderne, schnelle Unternehmens-Webseiten zu transparenten Preisen: ab 349 € für die Verbesserung einer bestehenden Webseite oder ab 599 € für eine komplett neue Webseite." />
+  <meta name="description" content="WebIT – Moderne, schnelle Unternehmens-Webseiten zu transparenten Preisen: ab 399 € für die Verbesserung einer bestehenden Webseite oder ab 599 € für eine komplett neue Webseite." />
   <title>WebIT — Moderne Webseiten für Unternehmen</title>
 
   <!-- Schlichtes SVG-Favicon -->
@@ -69,7 +69,7 @@
       <a href="#kontakt" class="mobile-link">Kontakt</a>
     </nav>
     <div class="mobile-drawer-foot">
-      <a href="#preise" class="btn btn-dark btn-full">Zu den Angeboten (ab 349 € &amp; ab 599 €)</a>
+      <a href="#preise" class="btn btn-dark btn-full">Zu den Angeboten (ab 399 € &amp; ab 599 €)</a>
       <div class="mobile-contact-links">
         <a href="tel:+436603723284">+43 660 3723284</a>
         <a href="mailto:webit.webseiten@gmail.com">webit.webseiten@gmail.com</a>
@@ -82,7 +82,7 @@
          HERO-BEREICH
          ========================================================= -->
     <section class="hero" id="start">
-      <div class="container">
+      <div class="container hero-grid">
         <div class="hero-content">
           <p class="eyebrow">Webdesign &amp; Umsetzung für Unternehmen</p>
           <h1 class="hero-title">
@@ -93,30 +93,39 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#preise" class="btn btn-dark">Preise &amp; Pakete ansehen</a>
-            <a href="#beispiele" class="btn btn-light">Beispiel-Designs entdecken</a>
+            <a href="#beispiele" class="btn btn-dark">Beispiel-Designs entdecken</a>
+            <a href="#vorher-nachher" class="btn btn-light">Vorher / Nachher ansehen</a>
           </div>
         </div>
 
-        <!-- Klare Kennzahlen-Leiste -->
-        <div class="hero-metrics">
-          <a href="#preise" class="metric-card">
-            <span class="metric-value">ab 349 €</span>
-            <span class="metric-label">Bestehende Webseite modernisieren</span>
-          </a>
-          <a href="#preise" class="metric-card">
-            <span class="metric-value">ab 599 €</span>
-            <span class="metric-label">Komplett neue Webseite inkl. Einrichtung</span>
-          </a>
-          <div class="metric-card">
-            <span class="metric-value">100 %</span>
-            <span class="metric-label">Optimiert für Smartphone, Tablet &amp; PC</span>
+        <!-- Kompakte Qualitäts-Highlights rechts im Hero (ohne Preise auf den ersten Blick) -->
+        <aside class="hero-highlights" aria-label="Wichtige Vorteile">
+          <div class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <div>
+              <span class="highlight-value">100 % Mobiloptimiert</span>
+              <p class="highlight-text">Perfekte, schnelle Darstellung auf Smartphone, Tablet &amp; PC.</p>
+            </div>
           </div>
-          <div class="metric-card">
-            <span class="metric-value">0 € / Mo.</span>
-            <span class="metric-label">Keine laufenden Agentur-Gebühren</span>
+
+          <div class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </div>
+            <div>
+              <span class="highlight-value">0 € / Monat an uns</span>
+              <p class="highlight-text">Keine laufenden Agentur-Gebühren oder Knebelverträge.</p>
+            </div>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
 
@@ -578,7 +587,7 @@
     </section>
 
     <!-- =========================================================
-         PREISE & ANGEBOTE (ab 349 € & ab 599 €)
+         PREISE & ANGEBOTE (ab 399 € & ab 599 €)
          ========================================================= -->
     <section class="section section-soft" id="preise">
       <div class="container">
@@ -588,14 +597,14 @@
             <h2 class="section-title">Zwei klare Angebote – ohne laufende Agenturkosten</h2>
           </div>
           <p class="section-desc">
-            Wählen Sie einfach das passende Paket für Ihren Betrieb aus und senden Sie uns direkt im Anschluss eine kurze Nachricht per Formular, E-Mail oder WhatsApp.
+            Die angegebenen Beträge sind Startpreise für den Standardumfang. Je nach individuellem Wunsch und Aufwand ist der Preis verhandelbar und kann bei größerem Umfang entsprechend angepasst werden.
           </p>
         </div>
 
         <!-- Nur auf dem Handy sichtbar: Paket-Umschalter -->
         <div class="mobile-price-switch" id="mobilePriceSwitch" role="tablist" aria-label="Paket wählen">
           <button type="button" class="mp-btn" role="tab" aria-selected="false" data-price-tab="0">
-            Verbessern · ab 349 €
+            Verbessern · ab 399 €
           </button>
           <button type="button" class="mp-btn active" role="tab" aria-selected="true" data-price-tab="1">
             Neu · ab 599 €
@@ -603,7 +612,7 @@
         </div>
 
         <div class="pricing-grid" id="pricingGrid">
-          <!-- Paket 1: ab 349 € Bestehende Webseite verbessern -->
+          <!-- Paket 1: ab 399 € Bestehende Webseite verbessern -->
           <article class="price-card reveal" data-price-card="0">
             <div class="price-top">
               <span class="price-badge">Für bestehende Seiten</span>
@@ -612,8 +621,8 @@
             </div>
 
             <div class="price-value-row">
-              <span class="price-number">ab 349 €</span>
-              <span class="price-type">einmalig · je nach Umfang</span>
+              <span class="price-number">ab 399 €</span>
+              <span class="price-type">Startpreis · verhandelbar je nach Aufwand</span>
             </div>
 
             <ul class="price-features">
@@ -628,12 +637,12 @@
               <button
                 type="button"
                 class="btn btn-dark btn-full choose-offer-btn"
-                data-offer="Webseite verbessern (ab 349 €)"
+                data-offer="Webseite verbessern (ab 399 €)"
               >
-                Angebot ab 349 € auswählen →
+                Angebot ab 399 € auswählen →
               </button>
               <a
-                href="mailto:webit.webseiten@gmail.com?subject=Anfrage%20WebIT%3A%20Webseite%20verbessern%20(ab%20349%20%E2%82%AC)&body=Hallo%20WebIT-Team%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20das%20Angebot%20%E2%80%9EWebseite%20verbessern%20(ab%20349%20%E2%82%AC)%E2%80%9C.%0A%0AUnternehmen%3A%20%0AAktuelle%20Webseite%3A%20%0ATelefon%3A%20"
+                href="mailto:webit.webseiten@gmail.com?subject=Anfrage%20WebIT%3A%20Webseite%20verbessern%20(ab%20399%20%E2%82%AC)&body=Hallo%20WebIT-Team%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20das%20Angebot%20%E2%80%9EWebseite%20verbessern%20(ab%20399%20%E2%82%AC)%E2%80%9C.%0A%0AUnternehmen%3A%20%0AAktuelle%20Webseite%3A%20%0ATelefon%3A%20"
                 class="direct-mail-sub"
               >
                 Oder direkt per E-Mail anfragen ↗
@@ -651,7 +660,7 @@
 
             <div class="price-value-row">
               <span class="price-number">ab 599 €</span>
-              <span class="price-type">einmalig · je nach Umfang</span>
+              <span class="price-type">Startpreis · verhandelbar je nach Aufwand</span>
             </div>
 
             <ul class="price-features">
@@ -878,8 +887,8 @@
                     <span>Neue Webseite · <strong>ab 599 €</strong></span>
                   </label>
                   <label class="offer-pill">
-                    <input type="radio" name="offer" value="Webseite verbessern (ab 349 €)" />
-                    <span>Seite verbessern · <strong>ab 349 €</strong></span>
+                    <input type="radio" name="offer" value="Webseite verbessern (ab 399 €)" />
+                    <span>Seite verbessern · <strong>ab 399 €</strong></span>
                   </label>
                   <label class="offer-pill">
                     <input type="radio" name="offer" value="Allgemeine Frage" />

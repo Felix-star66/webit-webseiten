@@ -660,7 +660,7 @@ function initOfferAndContact() {
   offerRadios.forEach((r) => r.addEventListener('change', syncDirectLinks));
   syncDirectLinks();
 
-  // Buttons in den Preiskarten ("Angebot für 349 € / 599 € auswählen")
+  // Buttons in den Preiskarten ("Angebot ab 399 € / 599 € auswählen")
   chooseBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetOffer = btn.dataset.offer;
@@ -822,7 +822,7 @@ function initMobileCompactHelpers() {
     });
   });
 
-  // B) Mobiler Preis-Umschalter (ab 349 € | ab 599 €)
+  // B) Mobiler Preis-Umschalter (ab 399 € | ab 599 €)
   const priceTabs = document.querySelectorAll('#mobilePriceSwitch .mp-btn');
   const priceCards = document.querySelectorAll('#pricingGrid [data-price-card]');
 
