@@ -3,7 +3,8 @@
    ========================================================================== */
 
 const WEBIT_EMAIL = 'webit.webseiten@gmail.com';
-const WEBIT_WHATSAPP = '436603723284';
+const WEBIT_WHATSAPP_FELIX = '436603723284';
+const WEBIT_WHATSAPP_TOBIAS = '436767902656';
 const WEBIT_WEB3FORMS_KEY = '2087408a-d773-4ae7-94d2-ff34706dfcd4';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -603,6 +604,8 @@ function initOfferAndContact() {
   const directMailCard = document.getElementById('directMailCard');
   const directWhatsappCard = document.getElementById('directWhatsappCard');
   const sendWhatsappBtn = document.getElementById('sendWhatsappBtn');
+  const sendWhatsappTobiasBtn = document.getElementById('sendWhatsappTobiasBtn');
+  const successWaLink = document.getElementById('successWaLink');
 
   const nameInput = document.getElementById('nameInput');
   const companyInput = document.getElementById('companyInput');
@@ -653,7 +656,7 @@ function initOfferAndContact() {
     }
     if (directWhatsappCard) {
       const waText = encodeURIComponent(`Hallo WebIT-Team, ich interessiere mich für das Angebot „${offer}“ und freue mich auf eine kurze Rückmeldung.`);
-      directWhatsappCard.href = `https://wa.me/${WEBIT_WHATSAPP}?text=${waText}`;
+      directWhatsappCard.href = `https://wa.me/${WEBIT_WHATSAPP_FELIX}?text=${waText}`;
     }
   };
 
@@ -692,11 +695,18 @@ function initOfferAndContact() {
     if (privacyInput.checked) document.getElementById('privacyErr').textContent = '';
   });
 
-  // WhatsApp-Direktversand mit Formular-Inhalt
+  // WhatsApp-Direktversand mit Formular-Inhalt (Felix oder Tobias)
   if (sendWhatsappBtn) {
     sendWhatsappBtn.addEventListener('click', () => {
       const text = encodeURIComponent(buildMessageText());
-      window.open(`https://wa.me/${WEBIT_WHATSAPP}?text=${text}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${WEBIT_WHATSAPP_FELIX}?text=${text}`, '_blank', 'noopener');
+    });
+  }
+
+  if (sendWhatsappTobiasBtn) {
+    sendWhatsappTobiasBtn.addEventListener('click', () => {
+      const text = encodeURIComponent(buildMessageText());
+      window.open(`https://wa.me/${WEBIT_WHATSAPP_TOBIAS}?text=${text}`, '_blank', 'noopener');
     });
   }
 
@@ -786,7 +796,11 @@ function initOfferAndContact() {
       form.reset();
       syncDirectLinks();
       if (formSuccessText) {
-        formSuccessText.textContent = 'Ihre Anfrage wurde erfolgreich übermittelt. Wir melden uns schnellstmöglich persönlich bei Ihnen.';
+        formSuccessText.textContent = 'Ihre Anfrage wurde erfolgreich per E-Mail übermittelt. Wenn es besonders schnell gehen soll, können Sie uns die Nachricht zusätzlich direkt auf WhatsApp schicken:';
+      }
+      if (successWaLink) {
+        successWaLink.href = `https://wa.me/${WEBIT_WHATSAPP_FELIX}?text=${encodeURIComponent(plainText)}`;
+        successWaLink.hidden = false;
       }
       formSuccess.hidden = false;
       formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -794,11 +808,15 @@ function initOfferAndContact() {
       if (formSuccessText) {
         formSuccessText.innerHTML = `Beim Senden gab es ein Verbindungsproblem. Bitte schreiben Sie uns kurz direkt an <a href="${fallbackMailto}" style="color:#ffffff;text-decoration:underline;">${WEBIT_EMAIL}</a> oder per WhatsApp.`;
       }
+      if (successWaLink) {
+        successWaLink.href = `https://wa.me/${WEBIT_WHATSAPP_FELIX}?text=${encodeURIComponent(plainText)}`;
+        successWaLink.hidden = false;
+      }
       formSuccess.hidden = false;
       formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } finally {
       if (submitBtn) submitBtn.disabled = false;
-      if (submitBtnText) submitBtnText.textContent = 'Nachricht absenden';
+      if (submitBtnText) submitBtnText.textContent = 'Per E-Mail absenden';
     }
   });
 }
