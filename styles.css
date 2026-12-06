@@ -248,49 +248,22 @@ h1, h2, h3, h4 {
 }
 
 .header-right {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 12px;
 }
 
-.header-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 42px;
-  padding: 4px 5px 4px 18px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 0.87rem;
-  font-weight: 600;
-  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
-}
-
-.header-cta:hover {
-  transform: translateY(-1px);
-  background: var(--ink-hover);
-}
-
-.site-header.is-dark .header-cta {
-  background: var(--surface);
-  color: var(--ink);
-}
-
 .cta-circle {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--accent);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: transform 0.22s var(--ease);
-}
-
-.header-cta:hover .cta-circle {
-  transform: rotate(45deg);
 }
 
 .menu-toggle {
@@ -477,6 +450,33 @@ h1, h2, h3, h4 {
   font-size: 0.88rem;
   color: var(--ink-2);
   line-height: 1.48;
+}
+
+.hero-cta-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 52px;
+  padding: 6px 8px 6px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px -14px rgba(12, 38, 31, 0.45);
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.hero-cta-pill:hover {
+  transform: translateY(-2px);
+  background: var(--ink-hover);
+  box-shadow: 0 16px 32px -14px rgba(12, 38, 31, 0.55);
+}
+
+.hero-cta-pill:hover .cta-circle {
+  transform: rotate(45deg);
 }
 
 /* ==========================================================================
@@ -2458,14 +2458,18 @@ h1, h2, h3, h4 {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
   }
+
+  .hero-cta-pill {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 880px) {
-  .main-nav,
-  .header-cta {
+  .main-nav {
     display: none;
   }
 
+  .header-right,
   .menu-toggle {
     display: flex;
   }
