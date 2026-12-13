@@ -15,6 +15,7 @@ const WEBIT_DATABASE_SECRET = 'webit-tirol-2026';
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderAndDrawer();
+  initHeroBackgroundVideo();
   initScrollReveal();
   initCompareSlider();
   initPortfolioAndModal();
@@ -79,6 +80,55 @@ function initHeaderAndDrawer() {
       { rootMargin: '-35% 0px -55% 0px' }
     );
     sections.forEach((s) => obs.observe(s));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1B. HERO-HINTERGRUNDVIDEO (STUMM, SANFTER LOOP & AKKUSCHONEND)
+   -------------------------------------------------------------------------- */
+function initHeroBackgroundVideo() {
+  const video = document.getElementById('heroBgVideo');
+  const hero = document.getElementById('start');
+  if (!video || !hero) return;
+
+  video.muted = true;
+  video.defaultMuted = true;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.pause();
+    return;
+  }
+
+  const safePlay = () => {
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  };
+
+  safePlay();
+
+  // Sanftes Aus-/Einblenden am Loop-Übergang für ruhige Endlosschleife
+  video.addEventListener('timeupdate', () => {
+    if (!video.duration || Number.isNaN(video.duration)) return;
+    const remaining = video.duration - video.currentTime;
+    const isNearEdge = remaining < 0.65 || video.currentTime < 0.25;
+    video.classList.toggle('is-loop-fading', isNearEdge);
+  });
+
+  // Video pausieren, wenn der Hero aus dem Sichtfeld gescrollt wird (spart Akku & Leistung)
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            safePlay();
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(hero);
   }
 }
 

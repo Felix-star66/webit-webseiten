@@ -349,8 +349,42 @@ h1, h2, h3, h4 {
    HERO-BEREICH
    ========================================================================== */
 .hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   padding: calc(var(--header-h) + clamp(54px, 7.5vw, 96px)) 0 clamp(68px, 8.5vw, 108px);
   background: radial-gradient(ellipse 80% 70% at 86% 12%, rgba(5, 150, 105, 0.09), transparent 64%), var(--bg);
+}
+
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-bg-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.9;
+  transition: opacity 0.55s ease;
+}
+
+.hero-bg-video.is-loop-fading {
+  opacity: 0.22;
+}
+
+.hero-video-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(241, 246, 243, 0.58) 0%, rgba(241, 246, 243, 0.28) 46%, rgba(241, 246, 243, 0.04) 100%),
+    linear-gradient(180deg, rgba(241, 246, 243, 0.22) 0%, rgba(241, 246, 243, 0.05) 68%, var(--bg) 100%);
 }
 
 .eyebrow {
@@ -368,6 +402,8 @@ h1, h2, h3, h4 {
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1.3fr 0.7fr;
   gap: clamp(32px, 5vw, 68px);
@@ -421,8 +457,10 @@ h1, h2, h3, h4 {
   gap: 16px;
   padding: 22px;
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: rgba(251, 253, 251, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(206, 223, 213, 0.9);
   box-shadow: 0 8px 24px -16px rgba(12, 38, 31, 0.16);
   transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
 }
@@ -2446,6 +2484,7 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-bg-video { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
@@ -2515,6 +2554,15 @@ h1, h2, h3, h4 {
   /* Idee 3: Apple-Style Bento-Grid nur auf dem Smartphone */
   .hero {
     padding: calc(var(--header-h) + 14px) 0 30px;
+  }
+
+  .hero-bg-video {
+    object-position: 82% center;
+    opacity: 0.78;
+  }
+
+  .hero-video-veil {
+    background: linear-gradient(180deg, rgba(241, 246, 243, 0.56) 0%, rgba(241, 246, 243, 0.3) 56%, var(--bg) 100%);
   }
 
   .hero-content {
@@ -2645,13 +2693,17 @@ h1, h2, h3, h4 {
   }
 
   .bento-tile-light {
-    background: var(--surface);
+    background: rgba(251, 253, 251, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     color: var(--ink);
     box-shadow: 0 8px 20px -16px rgba(12, 38, 31, 0.25);
   }
 
   .bento-tile-sage {
-    background: var(--soft);
+    background: rgba(229, 239, 233, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-color: var(--line-hover);
     color: var(--ink);
   }
