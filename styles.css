@@ -394,6 +394,15 @@ h1, h2, h3, h4 {
   margin-bottom: 32px;
 }
 
+.hero-title-mobile,
+.hero-subtitle-mobile,
+.mobile-bento,
+.mobile-hero-cta,
+.mobile-trust-line,
+.mobile-sticky-bar {
+  display: none;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -587,16 +596,16 @@ h1, h2, h3, h4 {
   background: var(--soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 14px;
 }
 
 .compare-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .compare-pills {
@@ -635,14 +644,14 @@ h1, h2, h3, h4 {
   border: 1px solid var(--line);
   overflow: hidden;
   background: var(--surface);
-  min-height: 430px;
+  min-height: 345px;
   user-select: none;
   box-shadow: 0 14px 36px rgba(12, 38, 31, 0.08);
 }
 
 .compare-layer {
   width: 100%;
-  min-height: 430px;
+  min-height: 345px;
   display: flex;
   flex-direction: column;
 }
@@ -716,7 +725,7 @@ h1, h2, h3, h4 {
 .after-site {
   flex: 1;
   background: #ffffff;
-  padding: 24px 28px;
+  padding: 18px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -727,7 +736,7 @@ h1, h2, h3, h4 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -759,31 +768,31 @@ h1, h2, h3, h4 {
 }
 
 .as-hero {
-  margin: 20px 0;
+  margin: 12px 0;
 }
 
 .as-tag {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 4px 11px;
+  padding: 3px 10px;
   border-radius: 999px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .as-hero h3 {
-  font-size: 1.65rem;
-  margin-bottom: 8px;
+  font-size: 1.42rem;
+  margin-bottom: 6px;
   max-width: 540px;
 }
 
 .as-hero p {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--ink-2);
   max-width: 520px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .as-buttons {
@@ -819,7 +828,7 @@ h1, h2, h3, h4 {
   background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 13px 16px;
+  padding: 10px 14px;
 }
 
 .as-card-row {
@@ -847,7 +856,7 @@ h1, h2, h3, h4 {
   background: #eae4d3;
   color: #222;
   font-family: Georgia, 'Times New Roman', serif;
-  padding: 16px;
+  padding: 12px;
 }
 
 .bs-header {
@@ -2490,29 +2499,264 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 640px) {
-  /* Kompaktere Abstände nur auf dem Smartphone */
+  .container {
+    padding: 0 16px;
+  }
+
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Idee 3: Apple-Style Bento-Grid nur auf dem Smartphone */
   .hero {
-    padding: calc(var(--header-h) + 28px) 0 44px;
+    padding: calc(var(--header-h) + 14px) 0 30px;
   }
 
   .hero-content {
-    margin-bottom: 28px;
+    margin-bottom: 0;
+  }
+
+  .hero .eyebrow {
+    font-size: 0.69rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    margin-bottom: 10px;
   }
 
   .hero-title {
-    font-size: 2.05rem;
+    font-size: 1.84rem;
+    line-height: 1.07;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .hero-title-desktop,
+  .hero-subtitle {
+    display: none;
+  }
+
+  .hero-title-mobile {
+    display: inline;
+  }
+
+  .hero-title-mobile em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-subtitle-mobile {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.48;
+    color: var(--ink-2);
+    margin-bottom: 16px;
+  }
+
+  /* 2-Spalten Bento-Kachel-Raster (mind. 44x44px, kein Overflow bei 360-430px) */
+  .mobile-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .bento-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 112px;
+    padding: 15px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .bento-tile:active {
+    transform: scale(0.98);
+  }
+
+  .bento-tile-wide {
+    grid-column: 1 / -1;
+    min-height: 104px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 16px;
+    background:
+      radial-gradient(circle at 92% 15%, rgba(52, 211, 153, 0.24), transparent 55%),
+      linear-gradient(145deg, #133b2f 0%, #0b241d 70%);
+    border-color: rgba(52, 211, 153, 0.24);
+    color: #ffffff;
+    box-shadow: 0 16px 32px -18px rgba(11, 36, 29, 0.52);
+  }
+
+  .bento-wide-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .bento-pill {
+    align-self: flex-start;
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--accent-light);
+    margin-bottom: 2px;
+  }
+
+  .bento-tile-wide strong {
+    font-size: 1.06rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    color: #ffffff;
+  }
+
+  .bento-sub {
+    font-size: 0.76rem;
+    color: #b7d5c9;
+  }
+
+  .bento-arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .bento-tile-light {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 20px -16px rgba(12, 38, 31, 0.25);
+  }
+
+  .bento-tile-sage {
+    background: var(--soft);
+    border-color: var(--line-hover);
+    color: var(--ink);
+  }
+
+  .bento-mini-tag {
+    align-self: flex-start;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    margin-bottom: 8px;
+  }
+
+  .bento-tile-light strong,
+  .bento-tile-sage strong {
+    font-size: 0.94rem;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .bento-tile-link {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  /* Primärer CTA direkt unter dem Bento-Grid; alte doppelte Buttons auf Mobile ausgeblendet */
+  .mobile-hero-cta {
+    display: flex;
+    min-height: 50px;
+    height: auto;
+    background: var(--ink);
+    color: #ffffff;
+    box-shadow: 0 12px 26px -14px rgba(12, 38, 31, 0.45);
     margin-bottom: 14px;
   }
 
-  .hero-subtitle {
-    font-size: 0.96rem;
-    margin-bottom: 22px;
+  .hero-actions,
+  .hero-highlights {
+    display: none;
   }
 
-  /* 2 kompakte Highlight-Karten nebeneinander auf dem Handy */
-  .hero-highlights {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+  .mobile-trust-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .mobile-trust-line span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .mobile-trust-line i {
+    font-style: normal;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  /* Schmale fixe Leiste unten mit demselben "Angebot anfragen"-Button */
+  .mobile-sticky-bar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(241, 246, 243, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -10px 26px -14px rgba(12, 38, 31, 0.28);
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+  }
+
+  .mobile-sticky-bar.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.no-scroll .mobile-sticky-bar {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mobile-sticky-cta {
+    min-height: 46px;
+    height: 46px;
+    background: var(--ink);
+    color: #ffffff;
+    box-shadow: none;
   }
 
   .highlight-card {
@@ -2537,135 +2781,209 @@ h1, h2, h3, h4 {
   }
 
   .section {
-    padding: 50px 0;
+    padding: 36px 0;
   }
 
   .section-header {
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .section-header .eyebrow {
+    margin-bottom: 6px;
   }
 
   .section-title {
-    font-size: 1.65rem;
+    font-size: 1.48rem;
   }
 
   .section-desc {
-    font-size: 0.92rem;
-  }
-
-  /* 1. Vorteile als platzsparendes Ausklapp-Akkordeon */
-  .benefits-list {
-    gap: 10px;
-  }
-
-  .benefit-item {
-    padding: 16px 18px;
-    gap: 14px;
-    border-radius: 16px;
-    cursor: pointer;
-    align-items: center;
-  }
-
-  .benefit-item.mobile-open {
-    align-items: flex-start;
-  }
-
-  .benefit-item h3 {
-    font-size: 1rem;
-    margin-bottom: 0;
-  }
-
-  .benefit-item.mobile-open h3 {
-    margin-bottom: 8px;
-  }
-
-  .benefit-toggle-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--soft);
-    color: var(--ink);
-    flex-shrink: 0;
-    position: relative;
-  }
-
-  .benefit-toggle-icon::before,
-  .benefit-toggle-icon::after {
-    content: '';
-    position: absolute;
-    background: currentColor;
-    border-radius: 2px;
-    transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
-  }
-
-  .benefit-toggle-icon::before {
-    width: 11px;
-    height: 2px;
-  }
-
-  .benefit-toggle-icon::after {
-    width: 2px;
-    height: 11px;
-  }
-
-  .benefit-item.mobile-open .benefit-toggle-icon::after {
-    transform: rotate(90deg);
-    opacity: 0;
-  }
-
-  .benefit-item p {
     display: none;
-    font-size: 0.88rem;
   }
 
-  .benefit-item.mobile-open p {
-    display: block;
+  /* 1. Redundante "Warum WebIT?"-Sektion am Handy ausblenden -> deutlich kürzeres Scrollen */
+  #leistungen,
+  .mobile-link[href="#leistungen"] {
+    display: none;
   }
 
-  /* 2. Vorher / Nachher kompakter */
+  /* 2. Vorher / Nachher kompakt -> passt komplett auf einen Handy-Bildschirm */
   .compare-wrapper {
-    padding: 12px;
+    padding: 10px;
+  }
+
+  .compare-toolbar {
+    margin-bottom: 10px;
+  }
+
+  .compare-hint {
+    display: none;
   }
 
   .compare-pills {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .comp-pill {
-    padding: 7px 6px;
-    font-size: 0.74rem;
+    min-height: 40px;
+    padding: 6px 4px;
+    font-size: 0.72rem;
+    line-height: 1.15;
     text-align: center;
   }
 
   .compare-stage,
   .compare-layer {
-    min-height: 410px;
+    min-height: 278px;
+    height: 278px;
+    overflow: hidden;
   }
 
-  .after-site {
-    padding: 16px;
+  .mock-chrome {
+    padding: 7px 10px;
+    gap: 6px;
   }
 
-  .as-hero {
-    margin: 14px 0;
-  }
-
-  .as-hero h3 {
-    font-size: 1.25rem;
-  }
-
-  .as-links {
+  .chrome-dots {
     display: none;
   }
 
-  .as-grid,
+  .chrome-address {
+    font-size: 0.7rem;
+  }
+
+  .chrome-badge {
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+
+  .after-site {
+    padding: 12px 13px;
+  }
+
+  .as-nav {
+    padding-bottom: 8px;
+  }
+
+  .as-logo {
+    font-size: 0.86rem;
+  }
+
+  .as-logo span,
+  .as-links,
+  .as-tag,
+  .as-hero p,
+  .as-btn-outline,
+  .as-card:nth-child(2) {
+    display: none;
+  }
+
+  .as-cta {
+    font-size: 0.7rem;
+    padding: 5px 10px;
+  }
+
+  .as-hero {
+    margin: 8px 0;
+  }
+
+  .as-hero h3 {
+    font-size: 1.06rem;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+
+  .as-btn-primary {
+    font-size: 0.74rem;
+    padding: 6px 12px;
+  }
+
+  .as-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .as-card {
+    padding: 9px 11px;
+  }
+
+  .as-card-row {
+    font-size: 0.8rem;
+  }
+
+  .as-card p {
+    font-size: 0.72rem;
+  }
+
+  .before-site {
+    padding: 10px;
+  }
+
+  .bs-header {
+    padding: 6px 8px;
+    margin-bottom: 6px;
+  }
+
+  .bs-header strong {
+    font-size: 0.8rem;
+  }
+
+  .bs-header span,
+  .bs-menu span:nth-child(n+5),
+  .bs-left .bs-box:first-child,
+  .bs-small {
+    display: none;
+  }
+
+  .bs-menu {
+    margin-bottom: 6px;
+  }
+
+  .bs-menu span {
+    font-size: 0.64rem;
+    padding: 2px 6px;
+  }
+
   .bs-body {
     grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .bs-box {
+    padding: 5px 7px;
+    font-size: 0.66rem;
+    margin-bottom: 5px;
+  }
+
+  .bs-counter {
+    font-size: 0.66rem;
+    padding: 3px;
+  }
+
+  .bs-right {
+    padding: 8px;
+  }
+
+  .bs-right h4 {
+    font-size: 0.84rem;
+    margin-bottom: 4px;
+  }
+
+  .bs-right p {
+    display: none;
+  }
+
+  .bs-broken {
+    height: 44px;
+    font-size: 0.66rem;
+    margin-bottom: 0;
+  }
+
+  .compare-knob {
+    width: 38px;
+    height: 38px;
   }
 
   /* 3. Beispiel-Designs als horizontales Wisch-Karussell */
@@ -2770,12 +3088,26 @@ h1, h2, h3, h4 {
   }
 
   .roadmap-content {
-    padding: 20px 18px;
-    gap: 18px;
+    padding: 16px 14px;
+    gap: 12px;
   }
 
   .rm-detail-title {
-    font-size: 1.24rem;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+
+  .rm-detail-text {
+    font-size: 0.88rem;
+    margin-bottom: 0;
+  }
+
+  .rm-tags {
+    display: none;
+  }
+
+  .rm-side-box {
+    padding: 14px 16px;
   }
 
   /* 5. Preise mit mobilem Umschalter (zeigt immer 1 Karte statt 2 untereinander) */
@@ -2807,7 +3139,17 @@ h1, h2, h3, h4 {
   }
 
   .price-card {
-    padding: 24px 20px;
+    padding: 20px 18px;
+  }
+
+  .price-value-row {
+    padding: 14px 0;
+    margin: 14px 0;
+  }
+
+  .price-features {
+    gap: 9px;
+    margin-bottom: 20px;
   }
 
   .price-card:not(.mobile-active) {
@@ -2836,23 +3178,41 @@ h1, h2, h3, h4 {
     scroll-snap-align: start;
   }
 
-  /* Kontaktbereich kompakter */
+  /* Kontaktbereich & Footer kompakter */
   .contact-section {
-    padding: 56px 0;
+    padding: 40px 0;
   }
 
   .contact-lead {
-    margin: 12px 0 20px;
-    font-size: 0.94rem;
+    display: none;
+  }
+
+  .contact-cards {
+    margin-top: 16px;
+    gap: 8px;
   }
 
   .contact-channel {
-    padding: 13px 14px;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+
+  .channel-icon {
+    width: 36px;
+    height: 36px;
   }
 
   .contact-form {
-    padding: 22px 18px;
-    gap: 16px;
+    padding: 20px 16px;
+    gap: 14px;
+  }
+
+  .site-footer {
+    padding: 24px 0 22px;
+  }
+
+  .footer-links {
+    display: none;
   }
 
   .form-row,

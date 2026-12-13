@@ -7,6 +7,12 @@ const WEBIT_WHATSAPP_FELIX = '436603723284';
 const WEBIT_WHATSAPP_TOBIAS = '436767902656';
 const WEBIT_WEB3FORMS_KEY = '2087408a-d773-4ae7-94d2-ff34706dfcd4';
 
+// Externe Google-Sheets-Projektzentrale (komplett getrennt von der Webseite).
+// Sobald die Google Apps Script Web-App-URL hier eingetragen ist, landen alle
+// Webseiten-Anfragen automatisch zusätzlich in eurer privaten Datenbank:
+const WEBIT_DATABASE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz0B7zTnQIxs7VUFoESbQqBkrXoo7XdYq4Fjs8xtXspgITQTc-pXBUzRujsC24yXy8rkQ/exec';
+const WEBIT_DATABASE_SECRET = 'webit-tirol-2026';
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderAndDrawer();
   initScrollReveal();
@@ -14,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPortfolioAndModal();
   initRoadmap();
   initOfferAndContact();
+  initMobileHeroShowcase();
   initMobileCompactHelpers();
   initLegalModal();
   initYear();
@@ -710,7 +717,7 @@ function initOfferAndContact() {
     });
   }
 
-  // Formular absenden über Netlify Forms (AJAX, kein Outlook nötig)
+  // Formular absenden über Web3Forms + Google-Sheets-Datenbank (AJAX, kein Outlook nötig)
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -751,17 +758,7 @@ function initOfferAndContact() {
     const plainText = buildMessageText();
     const fallbackMailto = `mailto:${WEBIT_EMAIL}?subject=${encodeURIComponent(`Anfrage WebIT: ${getSelectedOffer()}`)}&body=${encodeURIComponent(plainText)}`;
 
-    // Lokal über file:// gibt es keinen Netlify-Server -> direkter E-Mail-Fallback
-    if (window.location.protocol === 'file:') {
-      if (formSuccessText) {
-        formSuccessText.innerHTML = `Lokale Vorschau erkannt: Zum Testen im Browser öffnet sich dein E-Mail-Programm. Sobald die Seite auf Netlify hochgeladen ist, werden Anfragen direkt ohne E-Mail-Programm übertragen (<a href="${fallbackMailto}" style="color:#ffffff;text-decoration:underline;">Mail öffnen</a>).`;
-      }
-      formSuccess.hidden = false;
-      window.location.href = fallbackMailto;
-      return;
-    }
-
-    // Anfragen direkt über Web3Forms an webit.webseiten@gmail.com senden
+    // Anfragen direkt über Web3Forms (E-Mail) + Google Sheets (Datenbank) senden
     if (submitBtn) submitBtn.disabled = true;
     if (submitBtnText) submitBtnText.textContent = 'Wird gesendet ...';
 
@@ -793,6 +790,26 @@ function initOfferAndContact() {
         throw new Error(result.message || `HTTP ${response.status}`);
       }
 
+      // Optional & unsichtbar im Hintergrund: Anfrage automatisch in die private
+      // WebIT-Datenbank (Google Sheets) eintragen, falls die URL hinterlegt ist
+      if (WEBIT_DATABASE_WEBHOOK_URL) {
+        fetch(WEBIT_DATABASE_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            key: WEBIT_DATABASE_SECRET,
+            name: nameInput.value.trim(),
+            company: companyInput.value.trim() || '-',
+            contact: contactInput.value.trim(),
+            website: websiteInput.value.trim() || '-',
+            offer: getSelectedOffer(),
+            design: designInput?.value || 'Kein bestimmtes Vorbild',
+            message: messageInput.value.trim()
+          })
+        }).catch(() => {});
+      }
+
       form.reset();
       syncDirectLinks();
       if (formSuccessText) {
@@ -822,7 +839,48 @@ function initOfferAndContact() {
 }
 
 /* --------------------------------------------------------------------------
-   7. MOBILE-KOMPAKT-FUNKTIONEN (NUR AUF SMARTPHONES <= 640px AKTIV)
+   7. MOBILE FIXE ANFRAGE-LEISTE BEIM SCROLLEN (NUR SMARTPHONE)
+   -------------------------------------------------------------------------- */
+function initMobileHeroShowcase() {
+  // Fixe untere "Angebot anfragen"-Leiste einblenden, sobald der obere Button aus dem Bild gescrollt ist
+  const heroCta = document.getElementById('mobileHeroCta');
+  const stickyBar = document.getElementById('mobileStickyBar');
+  const contactSection = document.getElementById('kontakt');
+  if (!heroCta || !stickyBar) return;
+
+  const stickyLink = stickyBar.querySelector('a');
+  const updateStickyBar = () => {
+    const isMobile = window.innerWidth <= 640;
+    const isOverlayOpen = document.body.classList.contains('no-scroll');
+    if (!isMobile || isOverlayOpen) {
+      stickyBar.classList.remove('is-visible');
+      stickyBar.setAttribute('aria-hidden', 'true');
+      if (stickyLink) stickyLink.tabIndex = -1;
+      return;
+    }
+
+    const ctaRect = heroCta.getBoundingClientRect();
+    const heroScrolledPast = ctaRect.bottom < 74;
+
+    let contactVisible = false;
+    if (contactSection) {
+      const cRect = contactSection.getBoundingClientRect();
+      contactVisible = cRect.top < window.innerHeight - 80;
+    }
+
+    const shouldShow = heroScrolledPast && !contactVisible;
+    stickyBar.classList.toggle('is-visible', shouldShow);
+    stickyBar.setAttribute('aria-hidden', String(!shouldShow));
+    if (stickyLink) stickyLink.tabIndex = shouldShow ? 0 : -1;
+  };
+
+  window.addEventListener('scroll', updateStickyBar, { passive: true });
+  window.addEventListener('resize', updateStickyBar, { passive: true });
+  updateStickyBar();
+}
+
+/* --------------------------------------------------------------------------
+   8. MOBILE-KOMPAKT-FUNKTIONEN (NUR AUF SMARTPHONES <= 640px AKTIV)
    -------------------------------------------------------------------------- */
 function initMobileCompactHelpers() {
   const isMobile = () => window.matchMedia('(max-width: 640px)').matches;
@@ -974,7 +1032,7 @@ const LEGAL_CONTENT = {
         Diese Webseite wird über <strong>Vercel Inc.</strong> (440 N Barranca Ave #4133, Covina, CA 91723, USA) bzw. <strong>Netlify, Inc.</strong> gehostet. Beim Aufruf der Webseite erhebt der Hosting-Anbieter aus technischen Sicherheitsgründen automatisch Verbindungsdaten in sogenannten Server-Logfiles (z. B. IP-Adresse, Zeitpunkt des Zugriffs, Browsertyp).
       </p>
       <p>
-        Anfragen über unser Kontaktformular werden technisch verschlüsselt an unser E-Mail-Postfach übermittelt, damit wir Ihre Anfrage bearbeiten und beantworten können (Art. 6 Abs. 1 lit. b DSGVO – vorvertragliche Maßnahmen). Eine Datenübertragung in die USA erfolgt auf Basis des EU-US Data Privacy Frameworks bzw. von EU-Standardvertragsklauseln.
+        Anfragen über unser Kontaktformular werden technisch verschlüsselt an unser E-Mail-Postfach sowie unsere interne Projektverwaltung (Google Ireland Limited / Google LLC) übermittelt, damit wir Ihre Anfrage bearbeiten und beantworten können (Art. 6 Abs. 1 lit. b DSGVO – vorvertragliche Maßnahmen). Eine Datenübertragung in die USA erfolgt auf Basis des EU-US Data Privacy Frameworks bzw. von EU-Standardvertragsklauseln.
       </p>
       <h4>3. Kontaktaufnahme per E-Mail, Telefon oder WhatsApp</h4>
       <p>

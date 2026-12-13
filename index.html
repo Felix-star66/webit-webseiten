@@ -77,15 +77,58 @@
         <div class="hero-content">
           <p class="eyebrow">Webdesign &amp; Umsetzung für Unternehmen</p>
           <h1 class="hero-title">
-            Moderne Webseiten, die sofort professionell wirken und Kunden überzeugen.
+            <span class="hero-title-desktop">Moderne Webseiten, die sofort professionell wirken und Kunden überzeugen.</span>
+            <span class="hero-title-mobile">Webseiten, die Ihre <em>Kunden überzeugen.</em></span>
           </h1>
           <p class="hero-subtitle">
             Egal ob Sie über unser Gespräch auf uns aufmerksam geworden sind oder direkt nach einer Lösung suchen: Wir gestalten schnelle, übersichtliche Webseiten für Ihren Betrieb – komplett eingerichtet, transparent und ohne laufende Agentur-Abos.
           </p>
+          <p class="hero-subtitle-mobile">
+            Klar strukturiert, blitzschnell und komplett für Ihren Betrieb eingerichtet.
+          </p>
+
+          <!-- Nur auf dem Smartphone sichtbar: Apple-Style Bento-Grid (Idee 3) -->
+          <div class="mobile-bento" aria-label="Schnellzugriff">
+            <a href="#beispiele" class="bento-tile bento-tile-wide">
+              <div class="bento-wide-copy">
+                <span class="bento-pill">4 Branchen-Stile</span>
+                <strong>Beispiel-Designs entdecken</strong>
+                <span class="bento-sub">Handwerk · Gastro · Praxis · Technik</span>
+              </div>
+              <span class="bento-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="#vorher-nachher" class="bento-tile bento-tile-light">
+              <span class="bento-mini-tag">Alt → Neu</span>
+              <strong>Vorher / Nachher ansehen</strong>
+              <span class="bento-tile-link">Vergleich testen →</span>
+            </a>
+
+            <a href="#preise" class="bento-tile bento-tile-sage">
+              <span class="bento-mini-tag">Transparent</span>
+              <strong>Klare Angebote</strong>
+              <span class="bento-tile-link">Ohne Abo-Zwang →</span>
+            </a>
+          </div>
+
+          <a href="#kontakt" class="hero-cta-pill mobile-hero-cta" id="mobileHeroCta">
+            <span>Angebot anfragen</span>
+            <span class="cta-circle" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </span>
+          </a>
 
           <div class="hero-actions">
             <a href="#beispiele" class="btn btn-dark">Beispiel-Designs entdecken</a>
             <a href="#vorher-nachher" class="btn btn-light">Vorher / Nachher ansehen</a>
+          </div>
+
+          <div class="mobile-trust-line" aria-label="Wichtige Vorteile">
+            <span><i aria-hidden="true">✓</i> Für Handys optimiert</span>
+            <span><i aria-hidden="true">✓</i> 0 € monatlich an uns</span>
           </div>
         </div>
 
@@ -1060,6 +1103,19 @@
       </div>
       <div class="legal-body" id="legalModalBody"></div>
     </div>
+  </div>
+
+  <!-- Nur auf dem Smartphone sichtbar: Schmale fixe Leiste beim Scrollen -->
+  <div class="mobile-sticky-bar" id="mobileStickyBar" aria-hidden="true">
+    <a href="#kontakt" class="hero-cta-pill mobile-sticky-cta" tabindex="-1">
+      <span>Angebot anfragen</span>
+      <span class="cta-circle" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7" />
+          <polyline points="7 7 17 7 17 17" />
+        </svg>
+      </span>
+    </a>
   </div>
 
   <script src="script.js"></script>
