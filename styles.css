@@ -1412,12 +1412,12 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   PREISE & ANGEBOTE (349 € & 599 €)
+   PREISE & ANGEBOTE (Webdesign & Social Media)
    ========================================================================== */
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
   align-items: stretch;
 }
 
@@ -1425,7 +1425,7 @@ h1, h2, h3, h4 {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 24px;
-  padding: clamp(28px, 3.5vw, 40px);
+  padding: clamp(24px, 2.6vw, 32px);
   display: flex;
   flex-direction: column;
   transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
@@ -1480,10 +1480,11 @@ h1, h2, h3, h4 {
 
 .price-value-row {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 22px 0;
-  margin: 22px 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 18px 0;
+  margin: 18px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -1493,11 +1494,12 @@ h1, h2, h3, h4 {
 }
 
 .price-number {
-  font-size: clamp(2.4rem, 4vw, 3.1rem);
+  font-size: clamp(2.1rem, 2.8vw, 2.65rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .price-type {
@@ -2501,6 +2503,7 @@ h1, h2, h3, h4 {
   .hero-grid,
   .section-header,
   .roadmap-content,
+  .pricing-grid,
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -3166,24 +3169,25 @@ h1, h2, h3, h4 {
     padding: 14px 16px;
   }
 
-  /* 5. Preise mit mobilem Umschalter (zeigt immer 1 Karte statt 2 untereinander) */
+  /* 5. Preise mit mobilem 3er-Umschalter (zeigt immer 1 Karte statt 3 untereinander) */
   .mobile-price-switch {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 999px;
     padding: 4px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
   .mp-btn {
+    min-height: 44px;
     border: none;
     background: transparent;
-    padding: 10px 10px;
+    padding: 8px 6px;
     border-radius: 999px;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--ink-2);
     transition: all 0.2s;
