@@ -397,7 +397,7 @@ h1, h2, h3, h4 {
 .hero-title-mobile,
 .hero-subtitle-mobile,
 .mobile-bento,
-.mobile-hero-cta,
+.hero-cta-pill.mobile-hero-cta,
 .mobile-trust-line,
 .mobile-sticky-bar {
   display: none;
@@ -406,13 +406,13 @@ h1, h2, h3, h4 {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
 }
 
 .hero-highlights {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .highlight-card {
@@ -486,6 +486,10 @@ h1, h2, h3, h4 {
 
 .hero-cta-pill:hover .cta-circle {
   transform: rotate(45deg);
+}
+
+.hero-highlights .hero-cta-pill {
+  margin-top: 4px;
 }
 
 /* ==========================================================================
@@ -2680,7 +2684,7 @@ h1, h2, h3, h4 {
   }
 
   /* Primärer CTA direkt unter dem Bento-Grid; alte doppelte Buttons auf Mobile ausgeblendet */
-  .mobile-hero-cta {
+  .hero-cta-pill.mobile-hero-cta {
     display: flex;
     min-height: 50px;
     height: auto;
